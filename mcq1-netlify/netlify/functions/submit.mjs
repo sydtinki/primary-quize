@@ -1,19 +1,14 @@
 import { pool } from "../lib/db.mjs";
 import { json, requireUser } from "../lib/auth.mjs";
-import { QUIZZES } from "../lib/quizzes-data.mjs";
+import { QUIZZES } from "../lib/kids-quiz-data.mjs";
 
-function feedback(quiz, score, total) {
-  if (quiz.main) {
-    if (score >= 130) return "Strong practice performance. Review mistakes and practise timed past papers.";
-    if (score >= 110) return "Good progress. Focus on the topics where you lost marks.";
-    if (score >= 85) return "Build consistency by revising methods and repeating topic-based questions.";
-    return "Revise core skills topic by topic, then attempt the paper again.";
-  }
+// Friendly, encouraging messages only
+function message(score, total) {
   const pct = total ? (score / total) * 100 : 0;
-  if (pct >= 90) return "Excellent!";
-  if (pct >= 70) return "Very good.";
-  if (pct >= 50) return "Good start; practise the topics you missed.";
-  return "Review the worked solutions and try again.";
+  if (pct >= 90) return "Excellent work!";
+  if (pct >= 70) return "Well done!";
+  if (pct >= 50) return "Great effort!";
+  return "Good try! Keep practising!";
 }
 
 export default async (req) => {
@@ -31,15 +26,15 @@ export default async (req) => {
 
     let score = 0;
     const saved = {};
-    const results = quiz.questions.map((q) => {
+    const results = quiz.questions.map((q, i) => {
       const picked = answers[q.id];
       const selected = ["A", "B", "C", "D"].includes(picked) ? picked : null;
       const isCorrect = selected === q.answer;
       if (isCorrect) score++;
       saved[q.id] = selected;
       return {
+        n: i + 1,
         id: q.id,
-        topic: q.topic,
         question: q.question,
         selected,
         selected_text: selected ? q.options[selected] : null,
@@ -58,12 +53,14 @@ export default async (req) => {
 
     return json({
       quizId: quiz.id,
-      quizName: quiz.name,
-      main: quiz.main,
+      subject: quiz.subject,
+      quizTitle: `Quiz ${quiz.number}: ${quiz.name}`,
       score,
       total,
+      correct: score,
+      incorrect: total - score,
       percent: Math.round((score / total) * 100),
-      feedback: feedback(quiz, score, total),
+      message: message(score, total),
       results,
     });
   } catch (err) {
