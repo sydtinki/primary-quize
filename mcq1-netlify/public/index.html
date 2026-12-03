@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GCSE Mathematics Quizzes</title>
+  <title>Kids Quiz Time - English and Mathematics</title>
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -16,28 +16,37 @@
   </header>
 
   <main class="card">
-    <h1>GCSE Mathematics Quizzes</h1>
+    <h1>Kids Quiz Time</h1>
 
     <p id="loading-screen" class="muted">Loading...</p>
 
     <!-- Login -->
     <section id="login-screen" hidden>
-      <p class="muted">Log in with the username and password given to you by your school.</p>
+      <p class="muted">Type your username and password to begin.</p>
       <form id="login-form">
         <label for="username">Username</label>
         <input id="username" type="text" autocomplete="username" autocapitalize="none" required>
         <label for="password">Password</label>
         <input id="password" type="password" autocomplete="current-password" required>
-        <button id="login-btn" class="btn primary" type="submit">Log in</button>
+        <button id="login-btn" class="btn primary" type="submit">Let's go!</button>
         <p id="login-error" class="error" role="alert"></p>
       </form>
     </section>
 
-    <!-- Quiz list (home page after login) -->
-    <section id="list-screen" hidden>
-      <p class="muted">Choose a quiz to begin.</p>
-      <ol id="quiz-list" class="quiz-list"></ol>
-      <p id="list-error" class="error" role="alert"></p>
+    <!-- Home: choose a subject -->
+    <section id="home-screen" hidden>
+      <h2 id="welcome" class="welcome"></h2>
+      <p class="muted">What would you like to practise today?</p>
+      <div id="subjects" class="subjects"></div>
+      <p id="home-error" class="error" role="alert"></p>
+    </section>
+
+    <!-- Subject: choose a quiz -->
+    <section id="subject-screen" hidden>
+      <button id="back-subjects-btn" class="btn small" type="button">&larr; All subjects</button>
+      <h2 id="subject-title" class="subject-title"></h2>
+      <div id="quiz-list" class="quiz-list"></div>
+      <p id="subject-error" class="error" role="alert"></p>
     </section>
 
     <!-- Quiz -->
@@ -45,11 +54,18 @@
       <h2 id="quiz-title" class="quiz-title"></h2>
       <div class="progress-meta">
         <span id="progress-text"></span>
-        <span id="q-topic" class="badge"></span>
       </div>
       <div class="progress"><div id="progress-bar"></div></div>
+      <div id="dots" class="dots" aria-label="Question numbers"></div>
+
+      <div id="passage" class="passage" hidden>
+        <h3 id="passage-title"></h3>
+        <p id="passage-text"></p>
+      </div>
 
       <h2 id="q-text"></h2>
+      <img id="q-image" class="q-image" alt="" hidden>
+      <p class="instruction">Choose one answer.</p>
       <div id="options" class="options"></div>
 
       <p id="quiz-error" class="error" role="alert"></p>
@@ -64,20 +80,19 @@
     <section id="result-screen" hidden>
       <div class="score-box">
         <div id="result-title" class="muted"></div>
+        <div id="result-message" class="big-message"></div>
         <div id="score-text" class="score"></div>
         <div id="score-percent" class="muted"></div>
-        <p id="score-feedback" class="feedback"></p>
+        <p id="score-detail" class="feedback"></p>
       </div>
 
-      <div id="by-topic" class="by-topic" hidden></div>
-
-      <h2>Review</h2>
-      <label class="check"><input id="only-wrong" type="checkbox"> Show only questions I got wrong</label>
+      <h2>Look back at your answers</h2>
+      <label class="check"><input id="only-wrong" type="checkbox"> Show only the questions I missed</label>
       <div id="review"></div>
 
       <div class="actions">
-        <button id="retry-btn" class="btn" type="button">Retake this quiz</button>
-        <button id="back-btn" class="btn primary" type="button">Back to all quizzes</button>
+        <button id="retry-btn" class="btn" type="button">Try this quiz again</button>
+        <button id="back-btn" class="btn primary" type="button">Back to quizzes</button>
       </div>
     </section>
   </main>
