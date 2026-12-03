@@ -1,6 +1,6 @@
 import { pool } from "../lib/db.mjs";
 import { json, requireUser } from "../lib/auth.mjs";
-import { QUIZZES } from "../lib/quizzes-data.mjs";
+import { QUIZZES } from "../lib/kids-quiz-data.mjs";
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -19,8 +19,9 @@ export default async (req) => {
         const b = bestByQuiz.get(q.id);
         return {
           id: q.id,
+          subject: q.subject,
+          number: q.number,
           name: q.name,
-          main: q.main,
           count: q.questions.length,
           best: b ? Number(b.best) : null,
           total: b ? Number(b.total) : null,
@@ -35,10 +36,11 @@ export default async (req) => {
       if (!quiz) return json({ error: "Quiz not found." }, 404);
       return json({
         id: quiz.id,
+        subject: quiz.subject,
+        number: quiz.number,
         name: quiz.name,
-        main: quiz.main,
         // correct answers and explanations are NOT sent until the quiz is submitted
-        questions: quiz.questions.map(({ id, topic, question, options }) => ({ id, topic, question, options })),
+        questions: quiz.questions.map(({ id, passage, question, options }) => ({ id, passage, question, options })),
       });
     }
 
